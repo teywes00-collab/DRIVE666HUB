@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>DRIVE HUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07070a;
+            --card: #121217;
+            --line: #26262e;
+            --tx: #ffffff;
+            --mut: #8b8b98;
+            --acc: #ff4a2b;
+            --acc2: #c4161c;
+            --ok: #35d07f;
+            --ico: #f1f1f4;
+            color-scheme: dark;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        body {
+            background: radial-gradient(900px 400px at 80% -5%, rgba(196, 22, 28, .25), transparent), var(--bg);
+            color: var(--tx);
+            font-family: Inter, system-ui, sans-serif;
+            min-height: 100vh;
+            padding-bottom: 110px
+        }
+
+        .h {
+            display: font;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--acc), var(--acc2));
+            display: grid;
+            place-items: center;
+            font: 700 16px Oswald, sans-serif
+        }
+
+        .brand {
+            flex: 1
+        }
+
+        .brand b {
+            font: 700 18px Oswald, sans-serif;
+            display: block
+        }
+
+        .brand small {
+            font-size: 9px;
+            letter-spacing: .15em;
+            color: var(--mut)
+        }
+
+        .sup {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            color: var(--tx);
+            font-size: 18px;
+            cursor: pointer
+        }
+
+        main {
+            padding: 16px;
+            max-width: 560px;
+            margin: auto
+        }
+
+        .hero {
+            background: linear-gradient(160deg, #1b1b22, #0e0e12);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            padding: 22px
+        }
+
+        .pill {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+            font-size: 10px;
+            letter-spacing: .12em;
+            color: var(--acc);
+            background: rgba(255, 74, 43, .1);
+            border: 1px solid rgba(255, 74, 43, .3);
+            padding: 5px 10px;
+            border-radius: 99px
+        }
+
+        .pill i {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--ok)
+        }
+
+        h1 {
+            font: 700 44px/1 Oswald, sans-serif;
+            text-transform: uppercase;
+            margin: 16px 0 10px
+        }
+
+        h1 span {
+            color: var(--acc)
+        }
+
+        .hero p {
+            color: var(--mut);
+            font-size: 14px;
+            line-height: 1.5
+        }
+
+        .btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px
+        }
+
+        .b1,
+        .b2 {
+            border: 0;
+            border-radius: 14px;
+            padding: 13px 18px;
+            font: 600 14px Inter;
+            color: var(--tx);
+            cursor: pointer
+        }
+
+        .b1 {
+            background: linear-gradient(135deg, var(--acc), var(--acc2));
+            box-shadow: 0 8px 24px rgba(255, 74, 43, .3)
+        }
+
+        .b2 {
+            background: var(--card);
+            border: 1px solid var(--line)
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 14px 0
+        }
+
+        .stat {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 14px 6px;
+            text-align: center
+        }
+
+        .stat b {
+            font: 700 15px Oswald;
+            display: block
+        }
+
+        .stat small {
+            font-size: 10px;
+            color: var(--mut)
+        }
+
+        .search {
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px;
+            color: var(--tx);
+            font: 400 15px Inter;
+            outline: 0
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 12px 0
+        }
+
+        .chips button {
+            flex: none;
+            background: var(--card);
+            border: 1px solid var(--line);
+            color: var(--mut);
+            border-radius: 99px;
+            padding: 8px 14px;
+            font: 600 12px Inter;
+            cursor: pointer
+        }
+
+        .chips button.on {
+            color: #fff;
+            background: rgba(255, 74, 43, .18);
+            border-color: var(--acc)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer
+        }
+
+       .pic{
+    position:relative;
+    height:130px;
+    background:#e9e9ee;
+    overflow:hidden;
+    z-index: 1;
+    
+}
+
+   
+        .pic svg {
+            width: 76px;
+            height: 76px;
+            position: relative
+        }
+       .pic img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    padding:4px;
+    mix-blend-mode:multiply;
+    border-radius: 25 px;
+}
+
+        .tag {
+            
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: #d3f5e2;
+            color: #0c8a4a;
+            font: 700 9px Inter;
+            letter-spacing: .06em;
+            padding: 4px 8px;
+            border-radius: 25px;
+            z-index: 2;
+        }
+
+        .inf {
+            padding: 12px
+        }
+
+        .inf b {
+            display:-webkit-box;
+-webkit-line-clamp:2;
+-webkit-box-orient:vertical;
+overflow:hidden;
+min-height:34px;
+            font: 700 14px/1.2 Oswald;
+            display: block;
+            min-height: 34px
+        }
+
+        .inf small {
+            display: block;
+            color: var(--mut);
+            font-size: 11px;
+            margin: 6px 0 10px
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .price {
+            font: 700 18px Oswald
+        }
+
+        .go {
+            width: 34px;
+            height: 30px;
+            border: 0;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--acc), var(--acc2));
+            color: #fff;
+            font-size: 16px
+        }
+
+        h2 {
+            font: 700 26px Oswald;
+            text-transform: uppercase;
+            margin-bottom: 14px
+        }
+
+        .box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 26px 18px;
+            text-align: center
+        }
+
+        .box b {
+            display: block;
+            font: 700 17px Oswald;
+            margin: 8px 0
+        }
+
+        .box p {
+            color: var(--mut);
+            font-size: 13px;
+            margin-bottom: 14px
+        }
+
+        .stars {
+            font-size: 30px;
+            letter-spacing: 4px
+        }
+
+        nav {
+            position: fixed;
+            left: 12px;
+            right: 12px;
+            bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+            max-width: 540px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: rgba(18, 18, 23, .92);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 6px;
+            z-index: 5
+        }
+
+        nav button {
+            background: none;
+            border: 0;
+            color: var(--mut);
+            padding: 10px 0;
+            border-radius: 16px;
+            font: 600 11px Inter;
+            cursor: pointer
+        }
+
+        nav button span {
+            display: block;
+            font-size: 20px
+        }
+
+        nav button.on {
+            color: #fff;
+            background: rgba(255, 74, 43, .16)
+        }
+
+        .ov {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .65);
+            display: none;
+            align-items: flex-end;
+            z-index: 9
+        }
+
+        .ov.on {
+            display: flex
+        }
+
+        .sheet {
+            background: #101015;
+            border-top: 1px solid var(--line);
+            border-radius: 26px 26px 0 0;
+            width: 100%;
+            max-width: 560px;
+            margin: auto;
+            max-height: 82vh;
+            overflow: auto;
+            padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px))
+        }
+
+        .rv {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px;
+            margin: 10px 0;
+            font-size: 13px;
+            line-height: 1.5
+        }
+
+        .rv u {
+            text-decoration: none;
+            color: var(--acc);
+            font: 700 12px Oswald
+        }
+
+        .rv em {
+            float: right;
+            color: #ffc43d;
+            font-style: normal;
+            font-size: 11px
+        }
+
+        .specs {
+            margin: 12px 0;
+            color: var(--mut);
+            font-size: 13px;
+            line-height: 1.7
+        }
+
+        .empty {
+            grid-column: 1/-1;
+            text-align: center;
+            color: var(--mut);
+            padding: 30px
+        }
+        /* плавные кнопки */
+.b1,.b2,.go,.sup,.chips button,nav button{
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    -webkit-tap-highlight-color:transparent;
+}
+
+/* наведение (компьютер) */
+.b1:hover,.go:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 28px rgba(255,74,43,.45);
+}
+.b2:hover,.sup:hover,.chips button:hover{
+    border-color:var(--acc);
+    color:#fff;
+}
+
+/* нажатие (телефон и компьютер) */
+.b1:active,.b2:active,.go:active,.sup:active,.chips button:active,nav button:active{
+    transform:scale(.94);
+}
+
+/* карточки товаров */
+.card{
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(255,74,43,.5);
+    box-shadow:0 12px 30px rgba(0,0,0,.5);
+}
+.card:active{
+    transform:scale(.97);
+}
+@keyframes up{
+    from{opacity:0;transform:translateY(14px)}
+    to{opacity:1;transform:none}
+}
+.card{animation:up .4s ease both}
+@keyframes sheet{
+    from{transform:translateY(100%)}
+    to{transform:none}
+}
+.ov.on .sheet{animation:sheet .3s ease}
+@keyframes pulse{
+    0%,100%{box-shadow:0 8px 24px rgba(255,74,43,.3)}
+    50%{box-shadow:0 8px 34px rgba(255,74,43,.6)}
+}
+.hero .b1{animation:pulse 2.4s ease-in-out infinite}
+/* кнопка «Заказать у оператора» без свечения */
+.sheet .b1{
+    box-shadow:none;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.sheet .b1:hover{
+    transform:translateY(-3px);
+    box-shadow:none;
+}
+.sheet .b1:active{
+    transform:scale(.97);
+}
+.logo{
+    width:42px;
+    height:42px;
+    overflow:hidden;
+    padding:0;
+    flex:none;
+}
+.logo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+    </style>
+</head>
+
+<body>
+    <header>
+    <div class="logo"><img src="img/5ec17b73-365b-4f77-a773-827703b61ec3.png" alt="logo" width="42" height="42"></div>
+    <div class="brand"><b>DRIVE HUB</b><small>АККАУНТЫ КАРШЕРИНГА · 24/7</small></div>
+    <button class="sup" onclick="order('Вопрос оператору')">🎧</button>
+</header>
+    <main id="app"></main>
+    <nav><button data-t="home" class="on"><span>⌂</span>Главная</button><button
+            data-t="rev"><span>★</span>Отзывы</button><button data-t="prof"><span>👤</span>Профиль</button></nav>
+    <div class="ov" id="ov">
+        <div class="sheet" id="sheet"></div>
+    </div>
+    <script>
+        var OPERATOR = 'deadlock21'; // замените на username оператора
+        var tg = window.Telegram && window.Telegram.WebApp; try { tg && (tg.ready(), tg.expand()) } catch (e) { }
+        var S = 'fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"', A = '#ff4a2b';
+        var IC = {
+            mouse: '<svg viewBox="0 0 64 64" ' + S + '><rect x="18" y="8" width="28" height="48" rx="14"/><path d="M32 8v18M18 26h28"/><rect x="29" y="13" width="6" height="9" rx="3" fill="' + A + '" stroke="none"/></svg>',
+            kb: '<svg viewBox="0 0 64 64" ' + S + '><rect x="4" y="16" width="56" height="32" rx="6"/><path d="M12 26h4M22 26h4M32 26h4M42 26h4M50 26h2M12 34h4M22 34h4M32 34h4M42 34h10"/><path d="M20 42h24" stroke="' + A + '"/></svg>',
+            head: '<svg viewBox="0 0 64 64" ' + S + '><path d="M12 38V32a20 20 0 0 1 40 0v6"/><rect x="8" y="36" width="12" height="18" rx="5" fill="' + A + '"/><rect x="44" y="36" width="12" height="18" rx="5" fill="' + A + '"/></svg>',
+            pad: '<svg viewBox="0 0 64 64" ' + S + '><path d="M18 18h28c8 0 12 8 14 20s-6 12-10 6l-4-6H18l-4 6c-4 6-12 6-10-6s6-20 14-20z"/><path d="M20 26v8M16 30h8" /><circle cx="44" cy="27" r="2.5" fill="' + A + '"/><circle cx="50" cy="32" r="2.5" fill="' + A + '"/></svg>',
+            mon: '<svg viewBox="0 0 64 64" ' + S + '><rect x="6" y="10" width="52" height="34" rx="5"/><path d="M32 44v10M20 54h24"/><path d="M14 36l10-10 8 7 12-12" stroke="' + A + '"/></svg>',
+            chair: '<svg viewBox="0 0 64 64" ' + S + '><path d="M22 6h20l3 26H19z" fill="' + A + '"/><path d="M16 34h32v6H16zM32 40v12M20 58l12-6 12 6"/></svg>',
+            mic: '<svg viewBox="0 0 64 64" ' + S + '><rect x="24" y="6" width="16" height="28" rx="8" fill="' + A + '"/><path d="M16 28a16 16 0 0 0 32 0M32 44v10M22 56h20"/></svg>',
+            mat: '<svg viewBox="0 0 64 64" ' + S + '><rect x="4" y="18" width="56" height="28" rx="6"/><path d="M10 40h44" stroke="' + A + '"/></svg>'
+        };
+       var P = [
+  { c: 'Делимобиль', n: 'Делимобиль', s: 'Стандарт · аккаунт навсегда · Эконом и комфорт · Полный доступ', p: 3000, i: 'car', img: 'img/images (1).jpg' },
+  { c: 'BelkaCar', n: 'Belka Car (Стандарт)', s: 'Стандарт · аккаунт навсегда · Городской парк · Перепривязка', p: 2700, i: 'car', img: 'img/images.png' },
+  { c: 'BelkaCar', n: 'Belka Car (Black)', s: 'Премиум · аккаунт навсегда · Бизнес-класс · Приоритет', p: 3700, i: 'car', img: 'img/images.png' },
+  { c: 'Drive', n: 'Drive (Стандарт)', s: 'Стандарт · аккаунт навсегда · Базовый парк · Быстрый вход', p: 2700, i: 'car', img: 'img/images.jpg' },
+  { c: 'Yandex Drive', n: 'Yandex Drive (Комфорт)', s: 'Комфорт · аккаунт навсегда · Седаны и кроссоверы · Полный доступ', p: 3100, i: 'car', img: 'img/images1.jpg' },
+  { c: 'Yandex Drive', n: 'Yandex Drive (Бизнес)', s: 'Бизнес · аккаунт навсегда · Бизнес-класс · Перепривязка', p: 3700, i: 'car', img: 'img/images1.jpg' },
+  { c: 'Yandex Drive', n: 'Yandex Drive (Премиум)', s: 'Премиум · аккаунт навсегда · Премиум-парк · Полный доступ', p: 4800, i: 'car', img: 'img/images1.jpg' },
+  { c: 'СитиDrive', n: 'Сити Drive (Стандарт)', s: 'Стандарт · аккаунт навсегда · Городской парк · Перепривязка', p: 2700, i: 'car', img: 'img/citydrive.png' },
+  { c: 'СитиDrive', n: 'Сити Drive (Премиум)', s: 'Премиум · аккаунт навсегда · Повышенный класс · Полный доступ', p: 3100, i: 'car', img: 'img/citydrive.png' },
+  { c: 'Anytime', n: 'Anytime (стандарт)', s: 'Стандарт · аккаунт навсегда · Базовый парк · Быстрая выдача', p: 3500, i: 'car', img: 'img/unnamed.png' },
+  { c: 'Anytime', n: 'Anytime (прайм)', s: 'Премиум · аккаунт навсегда · Весь автопарк · Полный доступ', p: 4800, i: 'car', img: 'img/unnamed.png' },
+  { c: 'RentMee', n: 'RentMee', s: 'Стандарт · аккаунт навсегда · Автопарк сервиса · Перепривязка', p: 3200, i: 'car', img: 'img/rentmee.png' },
+  { c: 'Cars7', n: 'Cars7', s: 'Стандарт · аккаунт навсегда · Городской парк · Полный доступ', p: 3000, i: 'car', img: 'img/images (1).png' },
+  { c: 'VORON', n: 'VORON', s: 'Стандарт · аккаунт навсегда · Авто без оклейки · Полный доступ', p: 3200, i: 'car', img: 'img/unnamed.jpg' }
+];
+
+        var R = [
+  ['@k9x_drift', 'Брал Делимобиль стандарт, выдали быстро и всё чётко зашло с первого раза. Оператор на связи, по вопросам подсказал.', 5],
+  ['@night_shift01', 'Заказывал BelkaCar Black вечером, оформили минут за десять. Автопарк открылся сразу, всё работает стабильно.', 5],
+  ['@vortex_77', 'Взял Yandex Drive Комфорт — забирал машину в тот же день, без лишней суеты. Инструкция понятная, разберётся любой.', 5],
+  ['@silent_ride', 'Брал СитиDrive стандарт для поездок по городу. Всё совпало с описанием, оператор ответил минут через 7, но всё выдал чётко.', 4],
+  ['@zero_limit9', 'Заказывал Anytime прайм, доволен на сто процентов. Доступ получили быстро, на все вопросы ответили по делу.', 5],
+  ['@ghost_wheel', 'Брал RentMee, всё прошло гладко. Аккаунт рабочий, зашёл без проблем, буду обращаться ещё.', 5],
+  ['@mkad_runner', 'Взял Cars7 стандарт, по цене норм и выдали оперативно. Поездка прошла спокойно, никаких сюрпризов.', 5],
+  ['@shadow_key', 'Заказывал VORON, сервис понравился. Оператор помог со входом и всё объяснил простыми словами.', 5],
+  ['@apex_line', 'Брал Yandex Drive Бизнес — классный вариант под поездки по делам. Выдали быстро, всё на месте.', 5],
+  ['@no_name_404', 'Брал BelkaCar стандарт, всё честно и по делу. Написал оператору, быстро уточнили детали и выдали доступ.', 5],
+  ['@turbo_lag', 'Взял Делимобиль, зашёл в аккаунт без заморочек. В поддержке не тянут с ответом, это большой плюс.', 5],
+  ['@cold_start', 'Заказывал Anytime стандарт, всё совпало с карточкой товара. Выдача заняла около 15 минут, в остальном порядок.', 4],
+  ['@black_badge', 'Брал Yandex Drive Премиум на выходных — всё чётко, доступ дали быстро. Сервис оставил хорошее впечатление.', 5],
+  ['@low_profile', 'Взял СитиDrive премиум, всё работает как надо. Оператор вежливый и быстро помогает, если что-то непонятно.', 5],
+  ['@qwert_991', 'Брал Drive стандарт, отличный бюджетный вариант. Выдали без задержек, зашёл сразу.', 5],
+  ['@midnight_exp', 'Заказывал BelkaCar Black для поездки за город. Всё прошло ровно, аккаунт в порядке.', 5],
+  ['@racer_x0', 'Брал RentMee, всё чётко и без лишних слов. Списался с менеджером, быстро всё оформили.', 5],
+  ['@steal_mode', 'Взял Cars7, выдача заняла минимум времени. Всё работает стабильно, нареканий нет.', 5],
+  ['@void_walker', 'Брал VORON, всё прошло отлично. Приятно, когда оператор сразу отвечает и не кормит завтраками.', 5],
+  ['@street_pulse', 'Заказывал Yandex Drive Комфорт, уже успел покататься. Доступ выдали быстро, всё соответствует.', 5],
+  ['@user_73910', 'Брал Делимобиль, всё ок. Зашёл без проблем, по условиям всё прозрачно.', 4],
+  ['@smoke_screen', 'Взял BelkaCar стандарт, брал впервые в этом сервисе. Всё прошло спокойно, помогли разобраться.', 5],
+  ['@prime_cut', 'Заказывал Anytime прайм, выдача быстрая. Аккаунт рабочий, всё как заявлено.', 5],
+  ['@redline_88', 'Брал СитиDrive стандарт, всё чётко. Менеджер быстро сориентировал и скинул доступ.', 5],
+  ['@phantom_drive', 'Взял Yandex Drive Бизнес, всё супер. Оформили быстро, без задержек и лишних вопросов.', 5],
+  ['@easy_way24', 'Брал Drive стандарт, всё работает ровно. Для повседневных поездок отличный вариант.', 5],
+  ['@null_ptr', 'Заказывал RentMee, получил доступ быстро. Всё совпало, буду брать ещё при необходимости.', 5],
+  ['@dark_horse7', 'Брал BelkaCar Black, всё понравилось. Выдали оперативно, зашёл без проблем.', 5],
+  ['@fast_lane_x', 'Взял Cars7, всё чётко по делу. Оператор помог с первых минут, спасибо за работу.', 5],
+  ['@outlaw_00', 'Брал VORON, отличный сервис. Выдача прошла быстро, всё соответствует описанию.', 5],
+  ['@vip_access', 'Заказывал Yandex Drive Премиум, всё на уровне. Доступ дали быстро, проблем не возникло.', 5],
+  ['@killa_watt', 'Брал Делимобиль, всё прошло отлично. Быстро ответили и выдали без лишней возни.', 5],
+  ['@gray_zone', 'Взял СитиDrive премиум, всё работает чётко. Поддержка отвечает быстро и по существу.', 4],
+  ['@nomad_13', 'Заказывал Anytime стандарт, всё ок. Выдали быстро, вход прошёл с первого раза.', 5],
+  ['@boost_pressure', 'Брал Yandex Drive Комфорт, всё понравилось. Сделали быстро, всё чётко.', 5],
+  ['@anon_5521', 'Взял BelkaCar стандарт, отличный вариант по цене. Доступ получил быстро, всё работает.', 5],
+  ['@clean_exit', 'Заказывал RentMee, всё хорошо. Оператор быстро помог и всё объяснил.', 5],
+  ['@zxc_vbn12', 'Брал Drive стандарт, всё чётко и без проблем. Выдали быстро, я доволен.', 5],
+  ['@exec_class', 'Взял Yandex Drive Бизнес, всё супер. Быстрая выдача, аккаунт полностью рабочий.', 5],
+  ['@road_king9', 'Заказывал Cars7, всё прошло ровно. Написал, уточнил, быстро получил доступ.', 5],
+  ['@incognito_v', 'Брал VORON, всё чётко. Сервис работает быстро, оператор на связи.', 4],
+  ['@overdrive_x', 'Взял Anytime прайм, всё отлично. Выдали без задержек, всё как надо.', 5],
+  ['@city_cruiser', 'Заказывал СитиDrive стандарт, всё ок. Быстро оформили и дали доступ.', 5],
+  ['@stealth_90', 'Брал BelkaCar Black, всё на высоте. Выдача быстрая, всё совпало.', 5],
+  ['@hard_reset', 'Взял Делимобиль, всё работает чётко. Поддержка быстрая, без лишней воды.', 5],
+  ['@soft_touch', 'Заказывал Yandex Drive Комфорт, всё понравилось. Выдали быстро, проблем нет.', 5],
+  ['@drifter_44', 'Брал RentMee, всё чётко. Оператор помог быстро зайти, всё отлично.', 5],
+  ['@low_key_05', 'Взял Drive стандарт, хороший вариант. Всё прошло быстро и спокойно.', 4],
+  ['@lux_ride', 'Заказывал Yandex Drive Премиум, всё супер. Доступ получил оперативно, всё в порядке.', 5],
+  ['@user_90418', 'Брал Cars7, всё ок. Выдали быстро, по вопросам подсказали.', 5],
+  ['@night_owl_x', 'Взял VORON, всё отлично. Оператор быстро отвечает, доступ рабочий.', 5],
+  ['@blank_space', 'Заказывал BelkaCar стандарт, всё чётко. Быстро выдали, без проблем.', 5],
+  ['@speed_dial', 'Брал Anytime стандарт, всё хорошо. Зашёл быстро, всё соответствует.', 5],
+  ['@top_gear77', 'Взял СитиDrive премиум, всё понравилось. Выдали оперативно, всё чётко.', 5],
+  ['@biz_trip', 'Заказывал Yandex Drive Бизнес, всё супер. Быстро оформили, всё работает.', 5],
+  ['@hush_hush', 'Брал Делимобиль, всё ок. Оператор вежливый и быстрый, спасибо.', 4],
+  ['@free_way', 'Взял RentMee, всё прошло гладко. Выдали быстро, нареканий нет.', 5],
+  ['@solo_player', 'Заказывал Drive стандарт, всё чётко. Быстро получил доступ, всё удобно.', 5],
+  ['@dark_side_8', 'Брал BelkaCar Black, всё отлично. Выдача быстрая, всё как заявлено.', 5],
+  ['@comfort_plus', 'Взял Yandex Drive Комфорт, всё хорошо. Оператор быстро помог, всё работает.', 5],
+  ['@asdfg_33', 'Заказывал Cars7, всё чётко. Выдали без задержек, всё супер.', 5],
+  ['@raven_black', 'Брал VORON, всё понравилось. Быстро ответили и оформили доступ.', 5],
+  ['@prime_time', 'Взял Anytime прайм, всё ок. Выдали быстро, всё чётко.', 5],
+  ['@metro_ex', 'Заказывал СитиDrive стандарт, всё отлично. Зашёл без проблем, всё работает.', 5],
+  ['@high_roller', 'Брал Yandex Drive Премиум, всё супер. Выдали быстро, всё на месте.', 5],
+  ['@user_61209', 'Взял BelkaCar стандарт, всё чётко. Оператор быстро всё объяснил и выдал.', 4],
+  ['@quick_silver', 'Заказывал Делимобиль, всё хорошо. Быстрая выдача, всё соответствует.', 5],
+  ['@auto_pilot', 'Брал RentMee, всё отлично. Выдали быстро, проблем не было.', 5],
+  ['@easy_rider', 'Взял Drive стандарт, всё ок. Быстро оформили, всё чётко.', 5],
+  ['@pro_driver', 'Заказывал Yandex Drive Бизнес, всё понравилось. Выдали оперативно, всё работает.', 5],
+  ['@cyber_cat', 'Брал Cars7, всё чётко. Поддержка на связи, доступ получил быстро.', 5],
+  ['@black_out', 'Взял VORON, всё супер. Выдали быстро, всё как надо.', 5],
+  ['@anon_8834', 'Заказывал Anytime стандарт, всё хорошо. Зашёл быстро, всё в порядке.', 4],
+  ['@urban_fox', 'Взял СитиDrive премиум, всё отлично. Выдали быстро, оператор помог.', 5],
+  ['@obsidian_x', 'Брал BelkaCar Black, всё чётко. Быстро выдали, всё работает стабильно.', 5],
+  ['@smooth_op', 'Заказывал Yandex Drive Комфорт, всё ок. Оформили быстро, без задержек.', 5],
+  ['@flash_back', 'Брал Делимобиль, всё супер. Выдали быстро, всё понравилось.', 5],
+  ['@echo_zero', 'Взял RentMee, всё чётко. Быстро ответили и дали доступ.', 5],
+  ['@street_wise', 'Заказывал Drive стандарт, всё отлично. Всё работает, выдача быстрая.', 5],
+  ['@gold_standard', 'Брал Yandex Drive Премиум, всё чётко. Быстро оформили, сервисом доволен.', 5]
+];
+        var cat = 'Все', q = '', tab = 'home', cats = ['Все'].concat(P.map(function (x) { return x.c }).filter(function (v, i, a) { return a.indexOf(v) === i }));
+        function pic(x){return x.img?'<img src="'+x.img+'" alt="">':pic(x)}
+        function fmt(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ' ') }
+        function order(t) { var u = 'https://t.me/' + OPERATOR + '?text=' + encodeURIComponent('Здравствуйте! Хочу заказать: ' + t); try { tg && tg.openTelegramLink ? tg.openTelegramLink(u) : window.open(u, '_blank') } catch (e) { window.open(u, '_blank') } }
+        function list() {
+            var l = P.map(function (x, k) { return [x, k] }).filter(function (a) { return (cat == 'Все' || a[0].c == cat) && a[0].n.toLowerCase().indexOf(q.toLowerCase()) > -1 });
+            return l.length ? l.map(function (a) { var x = a[0]; return '<div class="card" onclick="prod(' + a[1] + ')"><div class="pic"><span class="tag">В НАЛИЧИИ</span>' + pic(x) + '</div><div class="inf"><b>' + x.n + '</b><small>' + x.s.split(' · ')[0] + ' · полный доступ</small><div class="row"><span class="price">' + fmt(x.p) + ' ₽</span><button class="go">›</button></div></div></div>' }).join('') : '<div class="empty">Ничего не найдено</div>'
+        }
+        function home() {
+            return '<section class="hero"><span class="pill"><i></i>ВСЕГДА НА СВЯЗИ</span><h1>DRIVE<br><span>Hub</span></h1><p>Аккаунты каршеринга с быстрой выдачей доступа, полной перепривязкой и понятной инструкцией по входу. Оператор на связи 24/7.</p><div class="btns"><button class="b1" onclick="document.getElementById(\'q\').scrollIntoView({behavior:\'smooth\'})">Выбрать сервис →</button><button class="b2" onclick="order(\'Вопрос оператору\')">Поддержка</button></div></section>' +
+                '<div class="stats"><div class="stat"><b>БЫСТРО</b><small>Выдача доступа</small></div><div class="stat"><b>НАВСЕГДА</b><small>Формат аккаунта</small></div><div class="stat"><b>24/7</b><small>Поддержка</small></div></div>' +
+                '<input id="q" class="search" placeholder="🔍  Найти сервис…" value="' + q + '" oninput="q=this.value;g()"><div class="chips">' + cats.map(function (c) { return '<button class="' + (c == cat ? 'on' : '') + '" onclick="cat=\'' + c + '\';draw()">' + c + '</button>' }).join('') + '</div><div class="grid" id="grid">' + list() + '</div>'
+        }
+        function g() { document.getElementById('grid').innerHTML = list() }
+        function draw() { var a = document.getElementById('app'); a.innerHTML = tab == 'home' ? home() : tab == 'rev' ? '<h2>Отзывы</h2><div class="box"><div class="stars">★★★★★</div><b>80 отзывов покупателей</b><p>Короткие оценки и подробный опыт клиентов.</p><button class="b1" onclick="revs()">Открыть отзывы</button></div>' : '<h2>Профиль</h2><div class="box"><div style="font-size:44px">🚗</div><b>Ваш профиль</b><p>Выберите сервис на главной и оформите заказ напрямую у оператора.</p><button class="b2" onclick="order(\'Вопрос оператору\')">Связаться с оператором</button></div>' }
+        function open_(h) { document.getElementById('sheet').innerHTML = h; document.getElementById('ov').className = 'ov on' }
+        function prod(k) { var x = P[k]; open_('<div class="pic" style="border-radius:18px;height:150px"><span class="tag">В НАЛИЧИИ</span>' + pic(x) + '</div><h2 style="margin-top:14px">' + x.n + '</h2><div class="specs">' + x.s.split(' · ').map(function (t) { return '• ' + t }).join('<br>') + '<br>• Моментальная выдача доступа<br>• Полная перепривязка и инструкция по входу</div><div class="row"><span class="price" style="font-size:26px">' + fmt(x.p) + ' ₽</span></div><button class="b1" style="width:100%;margin-top:14px" onclick="order(\'' + x.n.replace(/'/g, '') + '\')">Заказать у оператора</button>') }
+        function revs() { open_('<h2>★ Отзывы <small style="color:var(--mut)">237</small></h2>' + R.map(function (r) { return '<div class="rv"><em>★★★★★</em><u>' + r[0] + '</u><br>' + r[1] + '</div>' }).join('') + '<button class="b1" style="width:100%" onclick="order(\'Хочу оставить отзыв\')">✎ Оставить отзыв</button>') }
+        document.getElementById('ov').onclick = function (e) { if (e.target == this) this.className = 'ov' };
+        document.querySelectorAll('nav button').forEach(function (b) { b.onclick = function () { tab = b.dataset.t; document.querySelectorAll('nav button').forEach(function (x) { x.className = x == b ? 'on' : '' }); draw(); scrollTo(0, 0) } });
+        draw();
+    </script>
+</body>
+
+</html>
